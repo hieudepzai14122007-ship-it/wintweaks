@@ -18,19 +18,24 @@ Click the tray icon to switch each one on or off. All three are on at first star
 
 ## Install
 
-You need [Rust](https://rustup.rs) with the MSVC toolchain.
+1. Download `wintweaks.exe` from the [latest release](https://github.com/hieudepzai14122007-ship-it/wintweaks/releases/latest).
+2. Put it in its own folder that you can write to, and run it. It keeps its settings (`enabled.txt`) and the `mods` folder next to itself.
+
+The exe isn't code-signed, so Windows SmartScreen may warn you the first time.
+
+To start it with Windows, put a shortcut to it in the folder that `shell:startup` opens.
+
+`wintweaks.exe --quit` stops it and gives the taskbar back.
+
+To build it yourself, install [Rust](https://rustup.rs) with the MSVC toolchain and run:
 
 ```powershell
 cargo build --release
 ```
 
-Copy `target\release\wintweaks.exe` to a folder you can write to and run it. It keeps its settings (`enabled.txt`) and the `mods` folder next to itself. To start it with Windows, put a shortcut to it in the folder that `shell:startup` opens.
-
-`wintweaks.exe --quit` stops it and gives the taskbar back.
-
 ## Mods
 
-A mod is one Rust file or one `.exe` in the `mods` folder.
+A mod is one Rust file or one `.exe` in the `mods` folder. Rust files need [Rust](https://rustup.rs) installed; `.exe` mods do not.
 
 1. Choose **New mod...** in the tray menu. This creates a working example and opens it in Notepad.
 2. Tick the mod in the menu. WinTweaks compiles it with `rustc` and runs it.
@@ -46,7 +51,7 @@ Things to know:
 
 ### Included: `drag-windows.rs`
 
-Copy [mods/drag-windows.rs](mods/drag-windows.rs) into your `mods` folder and tick it.
+Copy [mods/drag-windows.rs](mods/drag-windows.rs) into your `mods` folder and tick it. Without Rust, use `drag-windows.exe` from the [latest release](https://github.com/hieudepzai14122007-ship-it/wintweaks/releases/latest) instead.
 
 - **Left Alt + drag** moves a window from anywhere inside it.
 - **Left Alt + right-drag** resizes it from the nearest corner.
