@@ -1,0 +1,4 @@
+/target
+/mods/build
+/enabled.txt
+*.pdb

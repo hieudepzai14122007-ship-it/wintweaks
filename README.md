@@ -1,0 +1,68 @@
+<img src="src/icon.ico" width="64" alt="">
+
+# WinTweaks
+
+A small Windows 11 tray app with a few built-in tweaks and a `mods` folder for your own. It is written in Rust, does not inject code into other programs, and uses no CPU while idle.
+
+## Built-in tweaks
+
+| Tweak | Hotkey | What it does |
+|---|---|---|
+| Force kill | Alt+Q | Ends the active app at once. Unsaved work is lost. Visual Studio, Word, Excel and Explorer are protected. |
+| Launch hotkeys | Alt+Shift+T | Opens Task Manager |
+| | Ctrl+Alt+T | Opens Windows Terminal, or PowerShell if it is missing |
+| Hide taskbar | Alt+Esc | Shows the hidden taskbar for about a second |
+| | Alt+` | Keeps the taskbar shown, or hides it again |
+
+Click the tray icon to switch each one on or off. All three are on at first start, **so the taskbar disappears until you press one of its hotkeys or untick "Hide taskbar"**. That tweak also turns on Windows' own taskbar auto-hide.
+
+## Install
+
+You need [Rust](https://rustup.rs) with the MSVC toolchain.
+
+```powershell
+cargo build --release
+```
+
+Copy `target\release\wintweaks.exe` to a folder you can write to and run it. It keeps its settings (`enabled.txt`) and the `mods` folder next to itself. To start it with Windows, put a shortcut to it in the folder that `shell:startup` opens.
+
+`wintweaks.exe --quit` stops it and gives the taskbar back.
+
+## Mods
+
+A mod is one Rust file or one `.exe` in the `mods` folder.
+
+1. Choose **New mod...** in the tray menu. This creates a working example and opens it in Notepad.
+2. Tick the mod in the menu. WinTweaks compiles it with `rustc` and runs it.
+3. After an edit, untick it and tick it again.
+
+Things to know:
+
+- Each mod is its own process, so a crash in one does not affect the rest. Mods end when WinTweaks ends.
+- Mods can use the Rust standard library and the Windows API, but not other crates.
+- Mods are ordinary programs with your permissions. Only tick files you trust.
+- Unticking a mod ends it immediately, without a chance to clean up.
+- Windhawk mods do not work here. They rely on code injection.
+
+### Included: `drag-windows.rs`
+
+Copy [mods/drag-windows.rs](mods/drag-windows.rs) into your `mods` folder and tick it.
+
+- **Left Alt + drag** moves a window from anywhere inside it.
+- **Left Alt + right-drag** resizes it from the nearest corner.
+
+Fullscreen windows are left alone, and so are apps that use Alt+drag themselves (Photoshop, Blender and others, listed at the top of the file).
+
+## Limits
+
+- Programs running as administrator can't be killed, moved or resized unless WinTweaks also runs as administrator.
+- Hotkeys and the protected list are constants at the top of [src/main.rs](src/main.rs).
+- Tested on one Windows 11 PC with two monitors.
+
+## Credits
+
+The built-in tweaks replace these [Windhawk](https://windhawk.net) mods with a separate implementation: *Force Kill Active Window* by vfxturjo and *Taskbar auto-hide fine tuning* by m417z.
+
+## License
+
+[MIT](LICENSE)
