@@ -68,6 +68,14 @@ Copy [mods/drag-windows.rs](mods/drag-windows.rs) into your `mods` folder and ti
 
 Fullscreen windows are left alone, and so are apps that use Alt+drag themselves (Photoshop, Blender and others, listed at the top of the file).
 
+### Included: `win-key-launcher.rs`
+
+Tapping the Windows key opens your app launcher instead of Start. It presses **Alt+Space**, so it works with any launcher that registers that hotkey; for another one, change the constants at the top of the file.
+
+- Win+E, Win+D and other combinations work as usual, and Ctrl+Esc still opens Start.
+- If no program has claimed Alt+Space, the Windows key opens Start as before.
+- While a program running as administrator is in front, the key opens Start.
+
 ## Limits
 
 - Programs running as administrator can't be killed, moved or resized unless WinTweaks also runs as administrator.
