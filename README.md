@@ -23,7 +23,17 @@ Click the tray icon to switch each one on or off. All three are on at first star
 
 The exe isn't code-signed, so Windows SmartScreen may warn you the first time.
 
-To start it with Windows, put a shortcut to it in the folder that `shell:startup` opens.
+To start it as soon as you sign in, run this in PowerShell from its folder (no admin needed):
+
+```powershell
+$me = "$env:USERDOMAIN\$env:USERNAME"
+Register-ScheduledTask WinTweaks `
+  -Action (New-ScheduledTaskAction -Execute "$PWD\wintweaks.exe") `
+  -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $me) `
+  -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit 0 -Priority 4)
+```
+
+The Startup folder works too, but Windows opens those programs one after another, which can take a minute or more. `Unregister-ScheduledTask WinTweaks` undoes it.
 
 `wintweaks.exe --quit` stops it and gives the taskbar back.
 

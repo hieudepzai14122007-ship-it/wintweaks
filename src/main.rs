@@ -170,7 +170,7 @@ unsafe fn set_autohide(on: bool) {
 unsafe fn attach() {
     let shell = GetShellWindow();
     if shell.is_null() || bars().is_empty() {
-        SetTimer(MAIN.get(), T_ATTACH, 1000, None); // Explorer isn't up yet
+        SetTimer(MAIN.get(), T_ATTACH, 100, None); // Explorer isn't up yet: normal at sign-in
         return;
     }
     KillTimer(MAIN.get(), T_ATTACH);
