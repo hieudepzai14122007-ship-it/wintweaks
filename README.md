@@ -70,7 +70,7 @@ Fullscreen windows are left alone, and so are apps that use Alt+drag themselves 
 
 ### Included: `win-key-launcher.rs`
 
-Tapping the Windows key opens your app launcher instead of Start. It presses **Alt+Space**, so it works with any launcher that registers that hotkey; for another one, change the constants at the top of the file.
+Tapping the Windows key opens your app launcher instead of Start. It presses **Alt+Space**, so it works with any launcher that registers that hotkey; for another one, change the constants at the top of the file. Without Rust, use `win-key-launcher.exe` from the [latest release](https://github.com/hieudepzai14122007-ship-it/wintweaks/releases/latest).
 
 - Win+E, Win+D and other combinations work as usual, and Ctrl+Esc still opens Start.
 - If no program has claimed Alt+Space, the Windows key opens Start as before.
